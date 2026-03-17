@@ -1,0 +1,724 @@
+/* ===== CONTENEDOR PRINCIPAL ===== */
+.login-container {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  width: 100vw;
+  height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  overflow: hidden;
+  background: transparent;
+}
+
+/* ===== VIDEO DE FONDO ===== */
+.video-background {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  z-index: 0;
+}
+
+.video-background video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+}
+
+.video-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.5);
+  z-index: 1;
+}
+
+/* ===== TEXTO IZQUIERDO: CONSULTORIO DENTAL ===== */
+.clinic-title {
+  position: absolute;
+  left: 8%;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 15;
+  color: white;
+  text-align: left;
+  max-width: 450px;
+  
+  /* Fondo sutil y mejor integrado */
+  background: rgba(0, 20, 40, 0.3);
+  backdrop-filter: blur(5px);
+  -webkit-backdrop-filter: blur(5px);
+  padding: 30px 40px;
+  border-radius: 20px;
+  border: 1px solid rgba(0, 153, 255, 0.2);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+  transition: all 0.3s ease;
+  animation: loginAppear 1.2s cubic-bezier(0.23, 1, 0.32, 1) forwards;
+}
+
+@keyframes loginAppear {
+  0% {
+    opacity: 0;
+    transform: scale(0.9) translateY(30px);
+    filter: blur(10px);
+  }
+  50% {
+    opacity: 0.7;
+    transform: scale(1.02) translateY(-5px);
+    filter: blur(2px);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+    filter: blur(0);
+  }
+}
+
+.clinic-title:hover {
+  transform: translateY(-50%) translateY(-5px);
+  box-shadow: 0 15px 40px rgba(0, 153, 255, 0.2);
+  border-color: rgba(0, 153, 255, 0.4);
+}
+
+.professional-heartbeat {
+  font-size: 3.2em;
+  font-weight: 600;
+  margin: 0;
+  line-height: 1.2;
+  color: #ffffff;
+  text-shadow: 
+    1px 1px 2px rgba(0, 0, 0, 0.3),
+    0 0 20px rgba(0, 153, 255, 0.3);
+  animation: heartbeatRefined 3s ease-in-out infinite;
+  position: relative;
+  display: inline-block;
+}
+
+@keyframes heartbeatRefined {
+  0%, 100% { 
+    transform: scale(1);
+    text-shadow: 
+      1px 1px 2px rgba(0, 0, 0, 0.3),
+      0 0 20px rgba(0, 153, 255, 0.3);
+  }
+  50% { 
+    transform: scale(1.01);
+    text-shadow: 
+      1px 1px 3px rgba(0, 0, 0, 0.4),
+      0 0 30px rgba(0, 153, 255, 0.5);
+  }
+}
+
+.professional-heartbeat:last-of-type {
+  font-weight: 500;
+  opacity: 0.95;
+  margin-top: -5px;
+}
+
+.elegant-divider {
+  width: 80px;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, #0099ff, #00ccff, #0099ff, transparent);
+  margin: 15px 0 15px 0;
+  border-radius: 2px;
+  animation: dividerRefined 3s ease-in-out infinite;
+}
+
+@keyframes dividerRefined {
+  0%, 100% { 
+    width: 80px;
+    opacity: 0.7;
+  }
+  50% { 
+    width: 100px;
+    opacity: 1;
+  }
+}
+
+/* ===== BOTÓN DE ACCESO ===== */
+.access-button {
+  margin-top: 5px;
+  padding: 12px 30px;
+  font-size: 1em;
+  font-weight: 500;
+  color: white;
+  background: rgba(0, 153, 255, 0.15);
+  border: 1px solid rgba(0, 153, 255, 0.3);
+  border-radius: 40px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  transition: all 0.3s ease;
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  position: relative;
+  overflow: hidden;
+  z-index: 20;
+  width: 100%;
+  max-width: 250px;
+  backdrop-filter: blur(5px);
+  -webkit-backdrop-filter: blur(5px);
+  animation: buttonAppear 0.8s ease-out 0.4s both;
+}
+
+@keyframes buttonAppear {
+  from {
+    opacity: 0;
+    transform: translateX(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.access-button::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+  transition: left 0.5s ease;
+}
+
+.access-button:hover {
+  background: rgba(0, 153, 255, 0.25);
+  border-color: rgba(0, 204, 255, 0.5);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 25px rgba(0, 153, 255, 0.3);
+}
+
+.access-button:hover::before {
+  left: 100%;
+}
+
+.access-button:active {
+  transform: translateY(0);
+  box-shadow: 0 3px 10px rgba(0, 153, 255, 0.2);
+}
+
+.access-icon {
+  font-size: 1.3em;
+  display: inline-block;
+  animation: toothDance 3s ease-in-out infinite;
+  filter: drop-shadow(0 0 5px rgba(0, 153, 255, 0.5));
+  transform-origin: center;
+}
+
+@keyframes toothDance {
+  0% {
+    transform: translateY(0) rotate(0deg) scale(1);
+  }
+  20% {
+    transform: translateY(-5px) rotate(-5deg) scale(1.1);
+  }
+  40% {
+    transform: translateY(0) rotate(5deg) scale(1);
+  }
+  60% {
+    transform: translateY(-3px) rotate(-3deg) scale(1.05);
+  }
+  80% {
+    transform: translateY(0) rotate(3deg) scale(1);
+  }
+  100% {
+    transform: translateY(0) rotate(0deg) scale(1);
+  }
+}
+
+.access-icon::after {
+  content: '✨';
+  position: absolute;
+  font-size: 0.5em;
+  top: -10px;
+  right: -10px;
+  opacity: 0;
+  animation: sparkle 2s ease-in-out infinite;
+}
+
+@keyframes sparkle {
+  0%, 100% { opacity: 0; transform: scale(0); }
+  50% { opacity: 1; transform: scale(1); }
+}
+
+/* ===== MODAL DEL FORMULARIO ===== */
+.form-modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.7);
+  backdrop-filter: blur(8px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+  animation: overlayAppear 0.5s ease forwards;
+}
+
+@keyframes overlayAppear {
+  from {
+    opacity: 0;
+    backdrop-filter: blur(0);
+  }
+  to {
+    opacity: 1;
+    backdrop-filter: blur(8px);
+  }
+}
+
+.form-modal {
+  position: relative;
+  animation: modalAppear 0.6s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+}
+
+@keyframes modalAppear {
+  0% {
+    opacity: 0;
+    transform: scale(0.7) translateY(50px);
+  }
+  50% {
+    opacity: 0.9;
+    transform: scale(1.02) translateY(-10px);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+.modal-close {
+  position: absolute;
+  top: -12px;
+  right: -12px;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: #0099ff;
+  border: 2px solid rgba(255, 255, 255, 0.8);
+  color: white;
+  font-size: 18px;
+  font-weight: bold;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+  transition: all 0.3s ease;
+  z-index: 1010;
+  backdrop-filter: blur(5px);
+  animation: closeButtonAppear 0.5s ease 0.3s both;
+}
+
+@keyframes closeButtonAppear {
+  from {
+    opacity: 0;
+    transform: scale(0) rotate(-90deg);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) rotate(0);
+  }
+}
+
+.modal-close:hover {
+  transform: scale(1.1) rotate(90deg);
+  background: #0066cc;
+  box-shadow: 0 6px 15px rgba(0, 153, 255, 0.4);
+}
+
+.form-modal .uiverse-form {
+  margin-left: 0;
+  box-shadow: 0 30px 60px rgba(0, 0, 0, 0.3);
+}
+
+/* ===== FORMULARIO ===== */
+.uiverse-form {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  background: rgba(255, 255, 255, 0.95);
+  width: 24em;
+  height: auto;
+  min-height: 26em;
+  border: none;
+  border-radius: 2.5em;
+  box-shadow: 0 30px 60px rgba(0, 0, 0, 0.3);
+  overflow: hidden;
+  position: relative;
+  transition: all 0.25s ease;
+  z-index: 10;
+  padding: 0 0 1.5em 0;
+  animation: formContentAppear 0.8s ease 0.2s both;
+}
+
+@keyframes formContentAppear {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+#login-area {
+  width: 100%;
+  height: 5em;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+  margin-bottom: 1.5em;
+  z-index: 10;
+  background: linear-gradient(135deg, #0099ff, #0066cc);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  animation: slideInFromTop 0.5s ease 0.1s both;
+}
+
+@keyframes slideInFromTop {
+  from {
+    opacity: 0;
+    transform: translateY(-30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+#login-area p {
+  font-size: 1.5em;
+  font-weight: 500;
+  margin: 0;
+  color: white;
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+}
+
+.error-message {
+  background: #fee2e2;
+  color: #b91c1c;
+  padding: 10px 20px;
+  border-radius: 30px;
+  margin: 0 0 1.2em 0;
+  text-align: center;
+  font-size: 0.9em;
+  border: 1px solid #fecaca;
+  width: 80%;
+  z-index: 10;
+  font-weight: 500;
+  animation: shakeError 0.5s ease;
+}
+
+@keyframes shakeError {
+  0%, 100% { transform: translateX(0); }
+  20%, 60% { transform: translateX(-5px); }
+  40%, 80% { transform: translateX(5px); }
+}
+
+#email-container {
+  width: 80%;
+  margin: 0.5em 0 0.8em 0;
+  display: flex;
+  flex-direction: column;
+  transition: all 0.25s ease;
+  z-index: 10;
+  position: relative;
+  animation: slideInFromLeft 0.5s ease 0.2s both;
+}
+
+#password-container {
+  width: 80%;
+  margin: 0.3em 0 0.5em 0;
+  display: flex;
+  flex-direction: column;
+  transition: all 0.25s ease;
+  z-index: 10;
+  position: relative;
+  animation: slideInFromLeft 0.5s ease 0.3s both;
+}
+
+@keyframes slideInFromLeft {
+  from {
+    opacity: 0;
+    transform: translateX(-30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+#email-container input,
+#password-container input {
+  width: 100%;
+  border: 2px solid #e0e7ff;
+  border-radius: 2em;
+  height: 3.5em;
+  padding-left: 1.5em;
+  font-size: 1em;
+  transition: all 0.3s ease;
+  outline: none;
+  box-shadow: 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+  color: #1e3a5f;
+  background-color: white;
+  position: relative;
+  z-index: 10;
+  font-weight: 400;
+}
+
+#email-container input:focus,
+#password-container input:focus {
+  border-color: #0099ff;
+  box-shadow: 0 0 0 4px rgba(0, 153, 255, 0.1);
+  transform: scale(1.02);
+}
+
+#email-container input::placeholder,
+#password-container input::placeholder {
+  color: #94a3b8;
+  font-weight: 400;
+}
+
+/* ===== BOTÓN DE OLVIDASTE CONTRASEÑA CORREGIDO ===== */
+#password-container a {
+  align-self: flex-end;
+  margin-top: 0.8em;
+  font-size: 0.85em;
+  font-weight: 500;
+  transition: all 0.25s ease;
+  color: #0099ff;
+  cursor: pointer;
+  text-decoration: none;
+  position: relative;
+  z-index: 10;
+  opacity: 0.9;
+  border-bottom: 1px solid transparent;
+  padding-bottom: 2px;
+}
+
+#password-container a:hover {
+  color: #0066cc;
+  opacity: 1;
+  border-bottom-color: #0066cc;
+  transform: translateX(3px);
+}
+
+#password-container a:active {
+  transform: scale(0.95);
+}
+
+#footer-container {
+  width: 80%;
+  margin: 1.2em 0 0.5em 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  transition: all 0.25s ease;
+  z-index: 10;
+  position: relative;
+  animation: slideInFromLeft 0.5s ease 0.4s both;
+}
+
+#footer-container button {
+  width: 100%;
+  border: none;
+  border-radius: 2em;
+  height: 3.5em;
+  font-size: 1.1em;
+  font-weight: 600;
+  transition: all 0.3s ease;
+  color: white;
+  background: linear-gradient(135deg, #0099ff, #0066cc);
+  box-shadow: 0 4px 10px rgba(0, 153, 255, 0.2);
+  cursor: pointer;
+  letter-spacing: 0.5px;
+  position: relative;
+  z-index: 10;
+  border: none;
+  overflow: hidden;
+}
+
+#footer-container button::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 0;
+  height: 0;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.3);
+  transform: translate(-50%, -50%);
+  transition: width 0.6s, height 0.6s;
+}
+
+#footer-container button:hover::after {
+  width: 300px;
+  height: 300px;
+}
+
+#footer-container button:hover {
+  background: linear-gradient(135deg, #0066cc, #0099ff);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 15px rgba(0, 153, 255, 0.3);
+}
+
+#footer-container button:active {
+  transform: translateY(0);
+  box-shadow: 0 2px 5px rgba(0, 153, 255, 0.2);
+}
+
+#whitefilter {
+  width: 4em;
+  height: 4em;
+  top: 3px;
+  right: 3px;
+  position: absolute;
+  z-index: 2;
+  border-top-right-radius: 2.3em;
+  box-shadow: 45px -45px 0px -1px white;
+}
+
+.uiverse-form:hover {
+  transform: scale(1.01);
+  box-shadow: 0 35px 70px -12px rgba(0, 0, 0, 0.4);
+}
+
+/* ===== ELEMENTOS DECORATIVOS ===== */
+.tooth-1, .tooth-2, .tooth-3, .tooth-4 {
+  position: absolute;
+  font-size: 80px;
+  z-index: 5;
+  pointer-events: none;
+  color: rgba(255, 255, 255, 0.03);
+  animation: floatSubtle 12s ease-in-out infinite;
+}
+
+.tooth-1 { bottom: 20px; right: 30px; font-size: 100px; animation: floatTooth1 15s ease-in-out infinite; }
+.tooth-2 { top: 40px; left: 50px; font-size: 50px; animation: floatTooth2 18s ease-in-out infinite 2s; }
+.tooth-3 { top: 100px; right: 80px; font-size: 40px; animation: floatTooth3 20s ease-in-out infinite 4s; }
+.tooth-4 { bottom: 60px; left: 70px; font-size: 60px; animation: floatTooth4 16s ease-in-out infinite 1s; }
+
+@keyframes floatTooth1 {
+  0% { transform: translate(0, 0) rotate(0deg); opacity: 0.03; }
+  25% { transform: translate(-10px, -15px) rotate(-5deg); opacity: 0.06; }
+  50% { transform: translate(10px, -20px) rotate(5deg); opacity: 0.04; }
+  75% { transform: translate(15px, -5px) rotate(-3deg); opacity: 0.05; }
+  100% { transform: translate(0, 0) rotate(0deg); opacity: 0.03; }
+}
+
+@keyframes floatTooth2 {
+  0% { transform: translate(0, 0) rotate(0deg); opacity: 0.03; }
+  33% { transform: translate(15px, -10px) rotate(8deg); opacity: 0.05; }
+  66% { transform: translate(-10px, -15px) rotate(-5deg); opacity: 0.04; }
+  100% { transform: translate(0, 0) rotate(0deg); opacity: 0.03; }
+}
+
+@keyframes floatTooth3 {
+  0% { transform: translate(0, 0) rotate(0deg); opacity: 0.03; }
+  20% { transform: translate(-5px, -10px) rotate(-3deg); opacity: 0.04; }
+  40% { transform: translate(10px, -15px) rotate(4deg); opacity: 0.05; }
+  60% { transform: translate(5px, -5px) rotate(-2deg); opacity: 0.04; }
+  80% { transform: translate(-8px, -12px) rotate(3deg); opacity: 0.05; }
+  100% { transform: translate(0, 0) rotate(0deg); opacity: 0.03; }
+}
+
+@keyframes floatTooth4 {
+  0% { transform: translate(0, 0) rotate(0deg); opacity: 0.03; }
+  25% { transform: translate(12px, -8px) rotate(4deg); opacity: 0.05; }
+  50% { transform: translate(-8px, -15px) rotate(-6deg); opacity: 0.04; }
+  75% { transform: translate(10px, -5px) rotate(3deg); opacity: 0.05; }
+  100% { transform: translate(0, 0) rotate(0deg); opacity: 0.03; }
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 768px) {
+  .professional-heartbeat {
+    font-size: 2.5em;
+  }
+  
+  .clinic-title {
+    left: 5%;
+    right: 5%;
+    top: 45%;
+    text-align: center;
+    padding: 25px;
+  }
+  
+  .access-button {
+    margin: 5px auto;
+    max-width: 220px;
+  }
+  
+  .elegant-divider {
+    margin: 10px auto 15px auto;
+  }
+  
+  .uiverse-form {
+    width: 90%;
+    margin: 0 auto;
+  }
+  
+  .modal-close {
+    top: -10px;
+    right: -10px;
+  }
+  
+  .tooth-1, .tooth-2, .tooth-3, .tooth-4 {
+    font-size: 60px;
+  }
+}
+
+@media (max-width: 480px) {
+  .clinic-title {
+    padding: 20px;
+  }
+  
+  .professional-heartbeat {
+    font-size: 2em;
+  }
+  
+  .access-button {
+    padding: 10px 20px;
+    font-size: 0.9em;
+  }
+  
+  #login-area p {
+    font-size: 1.2em;
+  }
+  
+  #email-container input,
+  #password-container input {
+    height: 3em;
+    font-size: 0.9em;
+  }
+  
+  #password-container a {
+    font-size: 0.8em;
+  }
+  
+  #footer-container button {
+    height: 3em;
+    font-size: 1em;
+  }
+}
